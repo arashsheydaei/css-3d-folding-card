@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>آموزش کارت عمودی Z-Fold</title>
+  <style>
+    :root{font-family:Tahoma,Arial,sans-serif;color:#ebfaf4;background:#071b1c}*{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 15% 8%,#126e6155,transparent 35%),#071b1c;line-height:2}
+    main{width:min(820px,calc(100% - 32px));margin:40px auto 90px}
+    h1{font-size:clamp(29px,5vw,44px);line-height:1.5;margin:0 0 8px}h1 span{color:#ffae72}
+    h2{font-size:22px;color:#8af0d3;margin:0 0 10px}p,li{color:#c1d9cf;font-size:15px}
+    .lead{font-size:17px;color:#e8f9ee}.card{background:#0b2b2c;border:1px solid #7cebc744;border-radius:18px;padding:23px 27px;margin:20px 0}
+    pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#031b1f;border:1px solid #4adebb4a;border-radius:12px;padding:18px;color:#b7f3d9;font:13px/1.8 ui-monospace,Menlo,monospace}
+    code{color:#93f0d3}a{color:#ffb678}ul,ol{padding-right:25px}.note{border-right:4px solid #ffad71;padding-right:15px;color:#f7ddc7}
+    .top{display:flex;justify-content:space-between;gap:10px;align-items:center;direction:ltr;color:#8acaba;font:12px ui-monospace,monospace;margin-bottom:30px}
+    .top a{background:#9af4d7;color:#073330;text-decoration:none;border-radius:10px;padding:8px 13px;font-weight:700}
+  </style>
+</head>
+<body><main>
+  <div class="top"><b>ARASHCODER.DEV / Z-FOLD</b><a href="index.html">دیدن دموی واقعی ↗</a></div>
+  <h1>آموزش ساخت کارت <span>Z-Fold عمودی</span></h1>
+  <p class="lead">سه پنل داریم: پنل وسط ثابت می‌ماند؛ پنل بالا حول لبهٔ پایین و پنل پایین حول لبهٔ بالا می‌چرخند. روی دسکتاپ با قرارگرفتن موس روی کارت باز می‌شوند و با خروج موس بسته می‌شوند. روی موبایل لمس کارت همین کار را انجام می‌دهد.</p>
+
+  <section class="card"><h2>۱. فایل‌ها را اجرا کن</h2>
+    <ol><li>فایل‌های <code>index.html</code>، <code>style.css</code> و <code>script.js</code> را در یک پوشه نگه دار.</li><li><code>index.html</code> را در مرورگر باز کن.</li><li>برای دیدن حرکت، موس را روی کارت ببر و بیرون بیاور. روی موبایل کارت را لمس کن.</li></ol>
+    <p class="note">منطق کارت به کتابخانه یا API نیاز ندارد. فونت از Google Fonts می‌آید و اگر اینترنت نباشد فونت جایگزین سیستم استفاده می‌شود.</p>
+  </section>
+
+  <section class="card"><h2>۲. سه پنل را در HTML بچین</h2>
+    <p>در <a href="index.html">index.html</a>، <code>.center-panel</code> ثابت است و دو پنل <code>.top-flap</code> و <code>.bottom-flap</code> هم‌سطحِ آن داخل <code>#card</code> هستند. هر پنلِ متحرک یک رویهٔ اصلی و یک پشت دارد تا هنگام تاخوردن، سمت وارونه‌اش خالی نماند.</p>
+    <pre><code>&lt;div id="card" class="zcard"&gt;
+  &lt;section class="flap top-flap"&gt;...&lt;/section&gt;
+  &lt;section class="center-panel"&gt;...&lt;/section&gt;
+  &lt;section class="flap bottom-flap"&gt;...&lt;/section&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="card"><h2>۳. لولاها را با CSS بساز</h2>
+    <p>در <a href="style.css">style.css</a>، پنل بالا درست بالای پنل وسط قرار می‌گیرد و لولایش پایین است. پنل پایین درست زیر آن قرار می‌گیرد و لولایش بالاست. <code>perspective</code> عمق سه‌بعدی می‌دهد؛ <code>rotateX</code> پنل‌ها را تا می‌کند.</p>
+    <pre><code>.zcard { perspective: 1250px; transform-style: preserve-3d; }
+.top-flap {
+  bottom: 100%;
+  transform-origin: bottom center;
+  transform: rotateX(var(--top-angle, -158deg));
+}
+.bottom-flap {
+  top: 100%;
+  transform-origin: top center;
+  transform: rotateX(var(--bottom-angle, 158deg));
+}</code></pre>
+    <p>وقتی زاویهٔ هر دو پنل <code>0deg</code> شود، کارت کاملاً باز است. <code>transition</code> در فایل CSS حرکت نرمِ باز و بسته‌شدن را انجام می‌دهد. پشت هر پنل با <code>backface-visibility</code> کنترل می‌شود.</p>
+  </section>
+
+  <section class="card"><h2>۴. موس، لمس و کیبورد را وصل کن</h2>
+    <p>در <a href="script.js">script.js</a>، تابع <code>setOpen</code> دو متغیر CSS را تغییر می‌دهد. <code>pointerenter</code> و <code>pointerleave</code> فقط برای موسِ دسکتاپ استفاده می‌شوند؛ روی دستگاه لمسی، رویداد <code>click</code> حالت کارت را عوض می‌کند.</p>
+    <pre><code>card.addEventListener('pointerenter', event =&gt; {
+  if (event.pointerType === 'mouse' &amp;&amp; hoverCapable.matches)
+    setOpen(true);
+});
+card.addEventListener('pointerleave', event =&gt; {
+  if (event.pointerType === 'mouse' &amp;&amp; hoverCapable.matches)
+    setOpen(false);
+});
+card.addEventListener('click', event =&gt; {
+  if (event.pointerType === 'mouse' &amp;&amp; hoverCapable.matches) return;
+  setOpen(!open);
+});</code></pre>
+    <p>کلیدهای Enter و Space و دکمهٔ زیر کارت هم کار می‌کنند. ویژگی <code>aria-expanded</code> وضعیت باز یا بسته را برای ابزارهای دسترس‌پذیری مشخص می‌کند.</p>
+  </section>
+
+  <section class="card"><h2>۵. برای پروژهٔ خودت شخصی‌سازی کن</h2>
+    <ul><li>متن و تصویر هر سه پنل را در <code>index.html</code> تغییر بده.</li><li>رنگ سبزآبی، نارنجی و کرم را در <code>style.css</code> عوض کن.</li><li>برای سرعت بازشدن، مقدار <code>950ms</code> در قانون <code>.flap</code> را تغییر بده.</li><li>برای بازتر یا بسته‌تر بودن کارت در حالت اولیه، زاویه‌های <code>158deg</code> را در CSS و JavaScript با هم تغییر بده.</li></ul>
+    <p class="note">نمونهٔ پایین کارت ظاهر کد را نشان می‌دهد؛ منطق واقعی باز و بسته‌شدن در <code>script.js</code> است. برای استفاده در سایتت، کد کامل همین سه فایل را بردار.</p>
+  </section>
+</main></body></html>

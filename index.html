@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vertical Z-Fold — arashcoder.dev</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header><b>arash<span>coder</span></b><small>INTERACTIVE LAB / 02</small></header>
+    <div class="heading"><span class="eyebrow">A PROJECT THAT UNFOLDS</span><h1>یک کارت، <em>سه لایه.</em></h1><p>موس را روی کارت ببر. روی موبایل، کارت را لمس کن.</p></div>
+    <div class="stage">
+      <div class="light teal"></div><div class="light orange"></div>
+      <div id="card" class="zcard" role="button" tabindex="0" aria-label="باز کردن کارت پروژه" aria-expanded="false">
+        <section class="flap top-flap" aria-hidden="true">
+          <div class="face top-front">
+            <div class="print-line"><strong>ARASHCODER</strong><span>01 / 03</span></div>
+            <div class="top-art"><span>✳</span><i></i><i></i></div>
+            <div class="top-copy"><small>CREATIVE FRONTEND</small><strong>یک ایده که<br>باز می‌شود.</strong></div>
+            <div class="print-foot">UNFOLD / THE IDEA</div>
+          </div>
+          <div class="face top-back"><b>✦</b><span>ARASHCODER</span></div>
+        </section>
+        <section class="center-panel">
+          <div class="print-line"><strong>PROJECT</strong><span>02 / 03</span></div>
+          <div class="center-art"><span>EXPLORE</span><div class="sun"></div><div class="hill"></div></div>
+          <p>هر تا، یک بخش تازه از پروژه را نشان می‌دهد.</p>
+          <div class="print-foot">HOVER TO UNFOLD ↗</div>
+        </section>
+        <section class="flap bottom-flap" aria-hidden="true">
+          <div class="face bottom-front">
+            <div class="print-line"><strong>THE BUILD</strong><span>03 / 03</span></div>
+            <div class="code"><span>● ● ●</span><code>fold: vertical;<br>trigger: hover;<br>touch: tap;</code></div>
+            <div class="bottom-copy"><strong>پشت ایده،<br>کد هست.</strong><small>HTML · CSS · JAVASCRIPT</small></div>
+            <div class="print-foot">ARASHCODER.DEV</div>
+          </div>
+          <div class="face bottom-back"><b>✦</b><span>ARASHCODER</span></div>
+        </section>
+      </div>
+    </div>
+    <div class="controls"><button id="toggle" type="button">کارت را باز کن <span>↕</span></button><span id="status">روی دسکتاپ، موس را روی کارت ببر</span></div>
+    <footer><span>ARASHCODER.DEV</span><span>HOVER · UNFOLD · EXPLORE</span></footer>
+  </main>
+</body>
+</html>
